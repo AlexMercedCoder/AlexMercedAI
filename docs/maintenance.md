@@ -6,7 +6,7 @@ Claim a row by entering your name or task ID and setting the status to **In prog
 
 | ID | Priority | Status | Owner | Fix and verification |
 | --- | --- | --- | --- | --- |
-| SITE-01 | P2 | Open | — | — |
+| SITE-01 | P2 | Done | — | `f7f3e30`. WebMCP reads the same fallback versions as the cards. Updated values against local release tags. Lint and Webpack production build passed. |
 
 ### SITE-01 · Align agent-facing project versions with the portfolio’s own release data
 
