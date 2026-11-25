@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { aiBooks } from './_data/books';
+import { projects, repoUrl } from './_data/projects';
 import type { KbEntry } from './_data/kb-manifest';
 
 type ToolDefinition = {
@@ -48,13 +49,15 @@ export default function WebMCP({ knowledgeBase = [] }: { knowledgeBase?: KbEntry
         title: 'List Alex Merced AI projects',
         description: 'Returns the featured open agentic AI projects with their role, version, summary, and primary repository URL.',
         inputSchema: noInput,
-        execute: async () => ({ projects: [
-          { name: 'Merced AI', version: '0.8.0', role: 'agent broker', url: 'https://github.com/AlexMercedCoder/merced-ai' },
-          { name: 'Loro', version: '0.22.0', role: 'governed agent harness', url: 'https://github.com/alexmerced-oss/loro' },
-          { name: 'MagAgent', version: '1.4.0', role: 'memory-first agent harness', url: 'https://github.com/AlexMercedCoder/MagAgent' },
-          { name: 'Mag Command Center', version: '1.0.0', role: 'desktop cockpit for MagAgent', url: 'https://github.com/AlexMercedCoder/MagCommandCenter' },
-          { name: 'MagGraph', version: '0.4.1', role: 'agent memory', url: 'https://github.com/AlexMercedCoder/MagGraph' },
-        ] }),
+        execute: async () => ({
+          projects: projects.filter((project) => project.kind !== 'spec').map((project) => ({
+            name: project.name,
+            role: project.type,
+            version: project.installs[0]?.fallbackVersion ?? project.releases?.fallbackTag,
+            summary: project.description,
+            url: repoUrl(project),
+          })),
+        }),
         annotations: { readOnlyHint: true, untrustedContentHint: false },
       },
       {

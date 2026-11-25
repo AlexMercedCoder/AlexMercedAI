@@ -39,13 +39,13 @@ export const projects: Project[] = [
     name: 'Loro', slug: 'loro', kind: 'tool', type: 'Governed harness', tone: 'violet',
     description: 'The governed agent harness for data and platform teams: verified identity, tamper-evident audit, lakehouse-native tools.',
     owner: 'alexmerced-oss', repo: 'loro', languages: ['Python'], license: 'Apache-2.0',
-    installs: [{ registry: 'pypi', pkg: 'loro-agent', fallbackVersion: '0.22.0' }],
+    installs: [{ registry: 'pypi', pkg: 'loro-agent', fallbackVersion: '0.23.0' }],
   },
   {
     name: 'MagAgent', slug: 'magagent', kind: 'tool', type: 'Memory-first harness', tone: 'orange',
     description: 'The memory-first personal agent: it remembers you across sessions, in Git-backed Markdown you can review.',
     owner: 'AlexMercedCoder', repo: 'MagAgent', languages: ['Python'], license: 'Apache-2.0',
-    installs: [{ registry: 'pypi', pkg: 'mag-agent', fallbackVersion: '1.4.0' }],
+    installs: [{ registry: 'pypi', pkg: 'mag-agent', fallbackVersion: '1.4.2' }],
   },
   {
     name: 'Mag Command Center', slug: 'magagent', kind: 'desktop', type: 'Desktop app', tone: 'orange',
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     name: 'MagGraph', slug: 'maggraph', kind: 'tool', type: 'Agent memory', tone: 'green',
     description: 'A graph-shaped memory layer written in Rust, with Python bindings, for relationships, context, and retrieval paths.',
     owner: 'AlexMercedCoder', repo: 'MagGraph', languages: ['Rust', 'Python'], license: 'MIT OR Apache-2.0',
-    installs: [{ registry: 'pypi', pkg: 'maggraph', fallbackVersion: '0.4.1' }],
+    installs: [{ registry: 'pypi', pkg: 'maggraph', fallbackVersion: '0.4.2' }],
   },
   {
     name: 'Agentic Graph Specification (AGS)', slug: 'agentic-graph-specification', kind: 'spec', type: 'Specification', tone: 'blue',
