@@ -301,3 +301,23 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--blue); outline-of
 .book-card>a:first-child { height:auto; flex:1; }
 .book-card>a.book-buy { display:block; height:auto; flex:none; padding:12px 20px 16px; border-top:1px solid var(--line); font:800 10px var(--mono); letter-spacing:.04em; }
 .book-card>a.book-buy:hover,.book-card>a.book-buy:focus-visible { background:#fff; text-decoration:underline; }
+
+
+/* ---------- Essays ---------- */
+.essay-byline{display:flex;flex-wrap:wrap;gap:16px;margin:26px 0 0;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.essay-note{margin:26px 0 0;max-width:760px;padding:16px 20px;border-left:5px solid var(--yellow);background:var(--cream);font:15px/1.6 var(--serif);color:#43454d}
+.essay-note a{color:var(--blue);border-bottom:1px solid #a9b6d8}
+.essay-hero{padding-block:76px 44px;border-bottom:1px solid var(--ink)}
+.essay-hero h1{margin:22px 0 18px;font:900 clamp(46px,6vw,86px)/.88 var(--display);letter-spacing:-.05em;text-transform:uppercase}
+.essay-hero-copy{max-width:720px;font:19px/1.65 var(--serif);color:#4f5158}
+.essay-list{list-style:none;margin:0;padding:0}
+.essay-item{display:grid;grid-template-columns:190px 1fr;gap:46px;padding:36px 0;border-bottom:1px solid var(--line)}
+.essay-item-meta{display:grid;gap:7px;align-content:start;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.essay-item h2{margin:0 0 12px;font:900 clamp(24px,2.6vw,34px)/1.05 var(--display);letter-spacing:-.02em;text-transform:uppercase}
+.essay-item h2 a:hover,.essay-item h2 a:focus-visible{color:var(--blue)}
+.essay-item p{margin:0 0 16px;max-width:720px;color:#4b4f57;font:16px/1.6 var(--serif)}
+.essay-item-link{font:800 11px var(--mono);letter-spacing:.05em;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.kb-prose pre{margin:0 0 28px;padding:20px 22px;background:var(--ink);color:#e8e6df;overflow-x:auto}
+.kb-prose pre code{background:none;color:inherit;padding:0;font:12.5px/1.7 var(--mono)}
+.kb-prose h3{scroll-margin-top:28px}
+@media(max-width:760px){.essay-item{grid-template-columns:1fr;gap:14px}}

@@ -1,4 +1,5 @@
 import { articles, layerArticles, technologiesFor, conceptArticles, glossaryArticles } from '../knowledge-base/_content';
+import { essays } from '../essays/_content';
 import { aiBooks } from '../_data/books';
 
 export const dynamic = 'force-static';
@@ -61,6 +62,11 @@ ${conceptArticles.map((entry) => `- [${entry.title}](${BASE}/knowledge-base/${en
 
 ${glossaryArticles.map((entry) => `- [${entry.title}](${BASE}/knowledge-base/${entry.slug}): ${entry.summary}`).join('\n')}
 
+${section('Essays', [
+  'Long-form essays. Each one is also published with a canonical URL on AlexMercedAI.com.',
+  '',
+  ...essays.map((entry) => `- [${entry.title}](${BASE}/essays/${entry.slug}): ${entry.description}`),
+])}
 ${section('Newsletters', [
   'Alex Merced publishes two free weekly newsletters at https://amdatalakehouse.substack.com',
   '',

@@ -4,6 +4,7 @@ import { MobileNav, type NavItem } from './MobileNav';
 const navItems: NavItem[] = [
   { label: 'Selected work', href: '/#work' },
   { label: 'Knowledge base', href: '/knowledge-base' },
+  { label: 'Essays', href: '/essays' },
   { label: 'Open contracts', href: '/#standards' },
   { label: 'Principles', href: '/#principles' },
   { label: 'Books', href: '/#books' },
@@ -19,6 +20,7 @@ export function SiteHeader() {
       <nav className="desktop-nav" aria-label="Primary navigation">
         <Link href="/#work">Work</Link>
         <Link href="/knowledge-base">Knowledge base</Link>
+        <Link href="/essays">Essays</Link>
         <Link href="/#principles">Principles</Link>
         <Link href="/#books">Books</Link>
         <a className="nav-cta" href="https://github.com/AlexMercedCoder" rel="noopener">GitHub ↗</a>
