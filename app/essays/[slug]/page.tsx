@@ -10,9 +10,23 @@ import { essays, essaysBySlug } from '../_content';
 
 const BASE = 'https://alexmercedai.com';
 
-/** This site hosts the canonical copy of every essay in app/essays/_content. */
+/** This page's own URL. */
 function essayUrl(slug: string): string {
   return `${BASE}/essays/${slug}`;
+}
+
+/**
+ * The canonical home for an essay. Most essays are original to this site, so their own URL
+ * wins; essays first published elsewhere (AlexMercedMusic.com) carry their canonical in
+ * app/essays/_content and keep it.
+ */
+function canonicalOf(essay: { slug: string; canonical?: string }): string {
+  return essay.canonical ?? essayUrl(essay.slug);
+}
+
+/** The publisher's hostname, for the "originally published at" note. */
+function originHost(url: string): string {
+  return new URL(url).hostname.replace(/^www\./, '');
 }
 
 export function generateStaticParams() {
@@ -28,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: essay.title,
     description: essay.description,
     keywords: essay.keywords,
-    alternates: { canonical: `/essays/${essay.slug}` },
+    alternates: { canonical: canonicalOf(essay) },
     openGraph: {
       title: `${essay.title} | Alex Merced AI`,
       description: essay.description,
@@ -55,6 +69,7 @@ export default async function EssayArticle({ params }: { params: Promise<{ slug:
 
   const url = essayUrl(essay.slug);
   const published = `${essay.published}T00:00:00Z`;
+  const canonical = canonicalOf(essay);
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -70,6 +85,7 @@ export default async function EssayArticle({ params }: { params: Promise<{ slug:
         wordCount: essay.wordCount,
         datePublished: published,
         dateModified: published,
+        ...(canonical !== url ? { isBasedOn: canonical } : {}),
         isPartOf: { '@type': 'WebSite', '@id': `${BASE}/#website` },
         author: { '@id': 'https://alexmerced.com/#alexmerced' },
         publisher: { '@id': 'https://alexmerced.com/#alexmerced' },
@@ -109,6 +125,12 @@ export default async function EssayArticle({ params }: { params: Promise<{ slug:
             </time>
             <span>{Math.max(1, Math.round(essay.wordCount / 250))} min read</span>
           </p>
+          {essay.canonical ? (
+            <p className="essay-note">
+              Originally published at <a href={essay.canonical} rel="noopener">{originHost(essay.canonical)}</a>.
+              That page carries the canonical version of this article.
+            </p>
+          ) : null}
         </div>
 
         <div className="shell kb-body-grid">
